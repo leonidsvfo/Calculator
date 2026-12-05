@@ -22,12 +22,22 @@ main {
     grid-template-columns: repeat(4, 100px);
     grid-template-rows: repeat(4, 120px);
     border: 1px solid black;
+    
 }
 
 button {
     font-size: 40px;
     font-family: "VT323", monospace;
     background-color: rgb(106, 70, 70);
+    border-radius: 20px;
+    margin: 4px;
+}
+
+button:hover {
+    background-color: brown;
+    font-size: 50px;
+    transition: background-color 100ms linear;
+    transition: font-size 100ms linear;
 }
 
 .results {
@@ -38,4 +48,6 @@ button {
     border: 1px solid black;
     padding: 20px;
     font-family: "VT323", monospace;
+    border-radius: 20px;
+    margin: 4px;
 }

@@ -1,6 +1,15 @@
-function add(a, b) {
-    let adding = Number(a) + Number(b);
-    const textnode = document.createTextNode(adding);
+function getResult(a, b, operator) {
+    let result = ''
+    if(operator === '+'){
+        result = Number(a) + Number(b);
+    } else if (operator === '-'){
+        result = Number(a) - Number(b);
+    } else if (operator === '*'){
+        result = Number(a) * Number(b);
+    } else if (operator === '/'){
+        result = Number(a) / Number(b);
+    }
+    const textnode = document.createTextNode(result);
     paraResult.appendChild(textnode);
     document.getElementById('operation').appendChild(paraResult);
     paraResult.style.cssText = `
@@ -11,50 +20,11 @@ function add(a, b) {
     adding += result;
 }
 
-function substract(a, b) {
-    let substracting = Number(a) - Number(b);
-    const textnode = document.createTextNode(substracting);
-    paraResult.appendChild(textnode);
-    document.getElementById('operation').appendChild(paraResult);
-    paraResult.style.cssText = `
-        display: flex;
-        flex-direction: row;
-        font-size: 40px
-    `;
-    substracting += result;
-}
-
-function multiply(a, b) {
-    let multiplying = Number(a) * Number(b);
-    const textnode = document.createTextNode(multiplying);
-    paraResult.appendChild(textnode);
-    document.getElementById('operation').appendChild(paraResult);
-    paraResult.style.cssText = `
-        display: flex;
-        flex-direction: row;
-        font-size: 40px
-    `;
-    multiplying += result;
-}
-
-function divide(a, b) {
-    let divinding = Number(a) / Number(b);
-    const textnode = document.createTextNode(divinding);
-    paraResult.appendChild(textnode);
-    document.getElementById('operation').appendChild(paraResult);
-    paraResult.style.cssText = `
-        display: flex;
-        flex-direction: row;
-        font-size: 40px
-    `;
-    divinding += result;
-}
-
 function clearBox(elementID){
     document.getElementById(elementID).innerHTML = "";
 }
 document.getElementById('cancel').addEventListener("click", () => {
-    textnode().remove()
+    
     result = '';
     secondNumber =  '';
     operator = '';
@@ -63,18 +33,7 @@ document.getElementById('cancel').addEventListener("click", () => {
 
 // result
 document.getElementById('result').addEventListener("click", () => {
-    document.getElementById
-    if (operator === '+') {
-        add(firstNumber, secondNumber);
-    } else if (operator === '-') {
-        substract(firstNumber, secondNumber) 
-    } else if (operator === '*') {
-        multiply(firstNumber, secondNumber)
-    } else if (operator === '/') {
-        divide(firstNumber, secondNumber)
-    } else if (operator === '' || firstNumber === '' || secondNumber === '') {
-        alert('Nothing to calculate')
-    }
+    getResult(firstNumber, secondNumber, operator)
 });
 
 //creates text node for numbers and operator
