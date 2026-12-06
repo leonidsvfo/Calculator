@@ -1,3 +1,28 @@
+const paraFirstNum = document.createElement("p");
+let firstNumber = '';
+
+const paraOperator = document.createElement("p");
+let operator = '';
+
+const paraSecondNum = document.createElement("p");
+let secondNumber =  '';
+
+const paraResult = document.createElement("p");
+let result = '';
+
+//creates text node for numbers and operator
+function textnode(text){
+    return document.createTextNode(text)
+}
+
+// passing the three variables for the operation using the 'equal' button
+document.getElementById('result').addEventListener("click", () => {
+    paraFirstNum.textContent = "";
+    paraSecondNum.textContent = "";
+    paraOperator.textContent = "";
+    getResult(firstNumber, secondNumber, operator)
+});
+
 function getResult(a, b, operator) {
     let result = ''
     if(operator === '+'){
@@ -20,41 +45,23 @@ function getResult(a, b, operator) {
     adding += result;
 }
 
+// cancel function
 function clearBox(elementID){
     document.getElementById(elementID).innerHTML = "";
 }
 document.getElementById('cancel').addEventListener("click", () => {
-    
+    paraFirstNum.textContent = "";
+    paraSecondNum.textContent = "";
+    paraOperator.textContent = "";
+    paraResult.textContent = "";
     result = '';
     secondNumber =  '';
     operator = '';
     firstNumber = '';
 });
 
-// result
-document.getElementById('result').addEventListener("click", () => {
-    getResult(firstNumber, secondNumber, operator)
-});
-
-//creates text node for numbers and operator
-function textnode(text){
-    return document.createTextNode(text)
-}
-
-
-const paraFirstNum = document.createElement("p");
-let firstNumber = '';
-
-const paraOperator = document.createElement("p");
-let operator = '';
-
-const paraSecondNum = document.createElement("p");
-let secondNumber =  '';
-
-const paraResult = document.createElement("p");
-let result = '';
-
 // a click on a button of a number would call addTextNode 
+document.getElementById('zero').addEventListener("click", () => addNumber('0'));
 document.getElementById('one').addEventListener("click", () => addNumber('1'));
 document.getElementById('two').addEventListener("click", () => addNumber('2'));
 document.getElementById('three').addEventListener("click", () => addNumber('3'));

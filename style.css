@@ -28,13 +28,13 @@ main {
 button {
     font-size: 40px;
     font-family: "VT323", monospace;
-    background-color: rgb(106, 70, 70);
+    background-color: rgb(143, 103, 171);
     border-radius: 20px;
     margin: 4px;
 }
 
 button:hover {
-    background-color: brown;
+    background-color: rgb(172, 114, 214);
     font-size: 50px;
     transition: background-color 100ms linear;
     transition: font-size 100ms linear;
@@ -44,7 +44,7 @@ button:hover {
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
-    background-color: rgb(110, 76, 76);
+    background-color: rgb(143, 103, 171);
     border: 1px solid black;
     padding: 20px;
     font-family: "VT323", monospace;
